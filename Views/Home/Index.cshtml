@@ -1,0 +1,55 @@
+﻿@{
+    ViewData["Title"] = "Domov";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Simulácia Inferenčného Útoku</h1>
+    <p>Táto aplikácia demonštruje, ako možno odvodiť citlivé údaje (plat) z agregovaných dotazov.</p>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-danger text-white">
+                1. Simulácia Útoku (Bez ochrany)
+            </div>
+            <div class="card-body">
+                <p>Vyberte oddelenie, z ktorého chce útočník ukradnúť plat.</p>
+                <form asp-action="SimulateAttack" method="post">
+                    <select name="oddelenie" class="form-control mb-2">
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                    <button type="submit" class="btn btn-danger w-100">Spustiť Útok</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                2. Simulácia s Ochranou
+            </div>
+            <div class="card-body">
+                <p>Vyberte oddelenie a typ ochrany.</p>
+                <form asp-action="SimulateAttackProtected" method="post">
+                    <select name="oddelenie" class="form-control mb-2">
+                        <option value="IT">IT</option>
+                        <option value="HR">HR</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Marketing">Marketing</option>
+                    </select>
+                    <select name="protectionType" class="form-control mb-2">
+                        <option value="minGroup">Minimálna veľkosť skupiny (K-Anonymita)</option>
+                        <option value="noise">Pridanie náhodného šumu</option>
+                        <option value="rounding">Zaokrúhľovanie výsledkov</option>
+                    </select>
+                    <button type="submit" class="btn btn-success w-100">Spustiť s Ochranou</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

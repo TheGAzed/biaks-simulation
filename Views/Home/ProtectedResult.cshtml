@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Výsledok s Ochranou";
+}
+
+<h2 class="text-success">Výsledok s Ochranou</h2>
+
+<div class="alert alert-info">
+    <h4>Stav ochrany:</h4>
+    <p>@ViewBag.Message</p>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <h5 class="card-title">Objekt Útoku: @ViewBag.VictimName</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Skutočný plat (v DB): <strong>@ViewBag.RealSalary €</strong></li>
+            <li class="list-group-item">Výsledok vrátený API (Ochrana): <strong class="text-success">@ViewBag.ProtectedResult</strong></li>
+        </ul>
+        <p class="mt-2 text-muted">Útočník nemôže s určitosťou tvrdiť, že toto je plat danej osoby.</p>
+    </div>
+</div>
+
+<a href="/" class="btn btn-primary mt-3">Späť</a>

@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Výsledok Útoku";
+}
+
+<h2 class="text-danger">Výsledok Inferenčného Útoku</h2>
+
+<div class="alert alert-warning">
+    <h4>Analýza:</h4>
+    <p>@ViewBag.AttackResult</p>
+</div>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <h5 class="card-title">Objekt Útoku: @ViewBag.VictimName</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Skutočný plat (v DB): <strong>@ViewBag.RealSalary €</strong></li>
+            <li class="list-group-item">Odvodený plat (Útočník): <strong class="text-danger">@ViewBag.DeducedSalary €</strong></li>
+        </ul>
+    </div>
+</div>
+
+<a href="/" class="btn btn-primary mt-3">Späť</a>
