@@ -16,7 +16,6 @@ namespace InferenceAttackDemo.Controllers {
 			return View();
 		}
 
-		// --- TASK 4: INFERENCE ATTACK SIMULATION ---
 		[HttpPost]
 		public IActionResult SimulateAttack(string oddelenie) {
 			var victim = _service.GetVictimForSimulation(oddelenie);
@@ -70,7 +69,6 @@ namespace InferenceAttackDemo.Controllers {
 			return View("AttackResult");
 		}
 
-		// --- TASK 7: REPEAT EXPERIMENT WITH PROTECTION ---
 		[HttpPost]
 		public IActionResult SimulateAttackProtected(string oddelenie, string protectionType) {
 			var victim = _service.GetVictimForSimulation(oddelenie);
