@@ -10,12 +10,6 @@ namespace InferenceAttackDemo.Services {
 			_context = context;
 		}
 
-		// --- TASK 3: DIRECT QUERY FORBIDDEN ---
-		// Note: We intentionally DO NOT create a method like GetZamestnanecById(int id) 
-		// that returns the full object, because displaying 'Plat' is forbidden.
-
-		// --- TASK 2 & 4: AGGREGATE QUERIES (Used for Attack) ---
-
 		// 1. Počet záznamov (Count)
 		public int GetCount(string oddelenie) {
 			return _context.Zamestnanci.Count(z => z.Oddelenie == oddelenie);
@@ -39,8 +33,6 @@ namespace InferenceAttackDemo.Services {
 			if (!query.Any()) return null;
 			return query.Average(z => z.Plat);
 		}
-
-		// --- TASK 6: PROTECTED QUERIES (Defensive Mechanisms) ---
 
 		// Protection 1: Minimum Group Size (K-Anonymity)
 		public double? GetAveragePlatProtected(string oddelenie, int minGroupSize = 3) {
