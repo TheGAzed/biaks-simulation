@@ -7,8 +7,6 @@ namespace InferenceAttackDemo.Models {
 		public string Meno { get; set; }
 		public string Oddelenie { get; set; }
 		public int Vek { get; set; }
-
-		// This is the sensitive data
 		public double Plat { get; set; }
 	}
 }
